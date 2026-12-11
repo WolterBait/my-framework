@@ -17,6 +17,7 @@ class CatalogPage:
         self.cart_badge = page.locator(".shopping_cart_badge")
         self.cart_link = page.locator(".shopping_cart_link")
 
+
     def open(self):
         """Метод для перехода на страницу"""
         self.page.goto(self.URL)
@@ -80,6 +81,9 @@ class CatalogPage:
     def get_products_count(self) -> int:
         """Метод возращает количество карточек товаров"""
         return self.product_cards.count()
+
+    def check_products_count(self, expected_count: int):
+        expect(self.product_cards).to_have_count(expected_count)
 
     def get_product_names(self) -> list[str]:
         """Метод для сбора названий всех товаров"""

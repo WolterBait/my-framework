@@ -1,7 +1,7 @@
 import pytest
 from src.main.api.classes.api_manager import ApiManager
 from src.main.api.db.models.account_table import Account
-from src.main.api.fixstures.db_fixture import db_session
+from src.main.api.fixtures.db_fixture import db_session
 from src.main.api.db.crud.account_crud import AccountCrudDb as Account
 from src.main.api.db.crud.transaction_crud import TransactionCrudDb as Transaction
 from sqlalchemy.orm import Session

@@ -13,8 +13,7 @@ class TestCatalog:
         expect(auth_page).to_have_url(CatalogPage.URL)
 
         # Проверяем количество товаров
-        count_products = catalog_steps.get_products_count()
-        assert count_products == 6
+        catalog_steps.check_products_count(6)
 
     def test_sorted_by_name_a_z(self, auth_page):
         # Инициализируем CatalogSteps

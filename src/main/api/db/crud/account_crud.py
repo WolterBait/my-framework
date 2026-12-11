@@ -3,8 +3,7 @@ from src.main.api.db.models.account_table import Account
 
 
 class AccountCrudDb:
-    @staticmethod # Статик метод, чтобы не создавать экземпляр класса
-                  # в самом тесте, а сразу через класс обращаться
+    @staticmethod # Статик метод, чтобы не создавать экземпляр класса в самом тесте, а сразу через класс обращаться
     def get_account_by_id (db: Session, account_id: int) -> Account | None:
         """
         Выполняет поиск аккаунта в БД по его ID.

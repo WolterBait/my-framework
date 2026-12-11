@@ -13,7 +13,7 @@ class ResponseSpecs:
     @staticmethod
     def status_code_created():
         def confirm(response: Response) :
-            assert response.status_code == HTTPStatus.CREATED, response.text # OK == 201
+            assert response.status_code == HTTPStatus.CREATED, response.text # CREATED == 201
         return confirm
 
     @staticmethod
@@ -37,13 +37,13 @@ class ResponseSpecs:
     @staticmethod
     def status_code_not_found():
         def confirm(response: Response):
-            assert response.status_code == HTTPStatus.NOT_FOUND, response.text # FORBIDDEN == 403
+            assert response.status_code == HTTPStatus.NOT_FOUND, response.text # NOT_FOUND == 404
         return confirm
 
     @staticmethod
     def status_code_unprocessable_entity():
         def confirm(response: Response):
-            assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY, response.text # FORBIDDEN == 403
+            assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY, response.text # UNPROCESSABLE_ENTITY == 422
         return confirm
 
 

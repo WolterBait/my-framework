@@ -79,6 +79,11 @@ class CatalogSteps:
         """Метод возращает количество карточек товаров"""
         return self.catalog_page.get_products_count()
 
+    @allure.step("Проверяем количество карточек товаров: {expected_count}")
+    def check_products_count(self, expected_count: int):
+        self.catalog_page.check_products_count(expected_count)
+        return self
+
     @allure.step("Получаем список названий товаров")
     def get_product_names(self) -> list[str]:
         """Метод для сбора названий всех товаров"""
